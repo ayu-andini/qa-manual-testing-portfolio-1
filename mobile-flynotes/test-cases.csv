@@ -1,0 +1,31 @@
+TC ID,No. Asli,Feature,Type,Test Case,Preconditions,Test Data,Steps,Expected Result,Actual Result,Status,Test Date
+TC-NOTE-001,1,Create Note,Positive,Memastikan user bisa membuat catatan baru,"1. Aplikasi Fly Notes sudah terinstall
+2. Buka aplikasi Fly Notes","Judul : Belajar QA
+Isi : Catatan pertemuan 5 Mobile App Testing","1. Klik ikon tambah (+) dan pilih Note untuk membuat catatan baru
+2. Isi judul catatan
+3. Isi isi catatan
+4. Klik Save
+5. Pastikan catatan baru tersimpan",Catatan baru berhasil tersimpan dan tampil di daftar catatan,Catatan baru berhasil tersimpan sesuai data yang di input dan tampil di daftar catatan,Passed,07/11/2026
+TC-NOTE-002,2,Edit Note,Positive,Memastikan user bisa mengubah isi catatan,"1. Aplikasi Fly Notes sudah terinstall
+2. Buka aplikasi Fly Notes
+3. Catatan ""Belajar QA"" sudah ada",Isi baru : Catatan pertemuan 5 sudah diperbarui,"1. Klik catatan ""Belajar QA""
+2. Ubah isi catatan
+3. Klik Save
+4. Pastikan perubahan tersimpan",Isi catatan berhasil diperbarui sesuai perubahan yang diinput,Isi catatan berhasil diperbarui sesuai perubahan data yang diinput,Passed,07/11/2026
+TC-NOTE-003,3,Search Note,Positive,Memastikan user bisa mencari catatan berdasarkan kata kunci,"1. Aplikasi Fly Notes sudah terinstall
+2. Buka aplikasi Fly Notes
+3. Catatan ""Belajar QA"" sudah ada",Kata kunci : QA,"1. Klik ikon cari (kaca pembesar)
+2. Ketik kata kunci
+3. Pastikan hasil pencarian muncul","Catatan ""Belajar QA"" tampil di hasil pencarian","Catatan ""Belajar QA"" tampil di hasil pencarian",Passed,07/11/2026
+TC-NOTE-004,4,Delete Note,Positive,Memastikan user bisa menghapus catatan,"1. Aplikasi Fly Notes sudah terinstall
+2. Buka aplikasi Fly Notes
+3. Catatan ""Belajar QA"" sudah ada",Judul : Belajar QA,"1. Buka catatan ""Belajar QA""
+2. Klik titik 3 pada pojok kanan atas
+3. Pilih ""delete"" & konfirmasi hapus jika muncul popup
+4. Pastikan catatan terhapus",Catatan berhasil dihapus dan tidak tampil lagi di daftar catatan,Catatan berhasil dihapus dan tidak tampil lagi di daftar catatan,Passed,07/11/2026
+TC-NOTE-005,5,Create Note,Negative,Memastikan catatan kosong tidak tersimpan,"1. Aplikasi Fly Notes sudah terinstall
+2. Buka aplikasi Fly Notes","Judul : -
+Isi : -","1. Klik ikon tambah (+) dan pilih Note untuk membuat catatan baru
+2. Kosongkan judul dan isi catatan
+3. Klik Save
+4. Pastikan catatan kosong tidak tersimpan",Catatan kosong tidak tersimpan dan tidak muncul di daftar catatan,Catatan kosong tetap berhasil tersimpan dan muncul di daftar catatan dengan data kosong,Failed,07/11/2026

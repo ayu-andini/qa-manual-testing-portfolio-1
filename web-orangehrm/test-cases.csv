@@ -1,0 +1,103 @@
+TC ID,No. Asli,Feature,Type,Test Case,Preconditions,Test Data,Steps,Expected Result,Actual Result,Status,Test Date
+TC-LOGIN-001,1,Login,Positive,Memastikan user bisa login dengan username dan password yang benar,1. Buka halaman login OrangeHRM,"Username : Admin
+Password : admin123","1. Isi username yang valid
+2. Isi password yang valid
+3. Klik tombol Login
+4. Pastikan user berhasil login",User berhasil login dan diarahkan ke halaman Dashboard,User berhasil login dengan username & password yang benar dan diarahkan langsung ke halaman dashboard,Passed,19/10/2026
+TC-LOGIN-002,2,Login,Negative,Memastikan user tidak bisa login jika username dan password kosong,1. Buka halaman login OrangeHRM,"Username : -
+Password : -","1. Kosongkan username dan password
+2. Klik tombol Login
+3. Pastikan pesan validasi muncul","User gagal login dan muncul validasi ""Required"" di field username dan password","User gagal login ketika mengosongkan field username & password dan muncul validasi ""Required"" pada field yang dikosongkan tersebut",Passed,19/10/2026
+TC-LOGIN-003,3,Login,Negative,Memastikan user tidak bisa login dengan username atau password yang salah,1. Buka halaman login OrangeHRM,"Username : Admin1
+Password : admin123","1. Isi username atau password yang salah
+2. Klik tombol Login
+3. Pastikan pesan error muncul","User gagal login dan muncul pesan error ""Invalid credentials""","User gagal login ketika memasukkan data yang salah dan muncul pesan error ""Invalid credentials""",Passed,19/10/2026
+TC-LOGIN-004,4,Login,Positive,Memastikan user bisa membuka halaman Reset Password lewat link Forgot your password,1. Buka halaman login OrangeHRM,-,"1. Klik link ""Forgot your password?""
+2. Pastikan user diarahkan ke halaman Reset Password",User diarahkan ke halaman Reset Password,User berhasil diarahkan ke halaman Reset Password,Passed,19/10/2026
+TC-LOGIN-005,5,Login,Negative,Memastikan user tidak bisa login jika password kosong,1. Buka halaman login OrangeHRM,"Username : Admin
+Password : -","1. Isi username yang valid
+2. Kosongkan password
+3. Klik tombol Login
+4. Pastikan pesan validasi muncul","User gagal login dan muncul validasi ""Required"" di field password","User gagal login karena mengosongkan field password dan muncul validasi ""Required"" pada field nya",Passed,19/10/2026
+TC-ADMIN-001,6,Admin - User Management,Positive,Memastikan user bisa mencari system user berdasarkan username,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu Admin",Username : Admin,"1. Isi ""Admin"" di field Username
+2. Klik tombol Search
+3. Pastikan hasil pencarian muncul","User dengan username ""Admin"" tampil di daftar hasil pencarian","User dengan username ""Admin"" berhasil muncul pada daftar hasil pencarian",Passed,22/10/2026
+TC-ADMIN-002,7,Admin - User Management,Positive,Memastikan user bisa menambah system user baru dengan data yang valid,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu Admin","User Role : Admin
+Employee Name : Radha
+Status : Enabled
+Username : radhaQA
+Password : admin123
+Confirm Password : admin123","1. Klik tombol Add
+2. Pilih User Role
+3. Ketik dan pilih Employee Name dari saran yang muncul
+4. Pilih Status
+5. Isi Username
+6. Isi Password dan Confirm Password
+7. Klik tombol Save
+8. Pastikan user baru tersimpan","Muncul pesan sukses ""Successfully Saved"" dan user baru tampil di daftar System Users","Ketika menginput data dan mengisi seluruh field nya, setelah ditambah muncul pesan sukses ""Successfully Saved"" dan username baru tersebut tampil di daftar System Users",Passed,22/10/2026
+TC-ADMIN-003,8,Admin - User Management,Positive,Memastikan user bisa mengubah status system user,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu Admin
+3. User radhaQA sudah ada","Username : radhaQA
+Status : Disabled
+Username baru : ayuQA","1. Cari user ""radhaqa""
+2. Klik ikon edit (pensil)
+3. Ubah Username menjadi ""ayuQA""
+4. Ubah Status menjadi Disabled
+5. Klik tombol Save
+6. Pastikan status user berubah","Muncul pesan sukses ""Successfully Updated"" dan status user berubah menjadi Disabled","Berhasil mengubah data lalu muncul pesan sukses ""Successfully Updated"" serta username dan status berubah",Passed,22/10/2026
+TC-ADMIN-004,9,Admin - User Management,Positive,Memastikan user bisa menghapus system user,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu Admin
+3. User ayuQA sudah ada",Username : ayuQA,"1. Cari user ""ayuQA""
+2. Klik ikon hapus (tempat sampah)
+3. Klik ""Yes, Delete"" di popup konfirmasi
+4. Pastikan user terhapus","Muncul pesan sukses ""Successfully Deleted"" dan user tidak tampil lagi di daftar","Berhasil menghapus data lalu muncul pesan sukses ""Successfully Deleted"" dan user tidak tampil lagi di daftar",Passed,22/10/2026
+TC-ADMIN-005,10,Admin - User Management,Negative,Memastikan user tidak bisa menambah system user jika Password dan Confirm Password berbeda,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu Admin","Password : admin123
+Confirm Password : admin","1. Klik tombol Add
+2. Isi semua field wajib
+3. Isi Password dan Confirm Password dengan nilai yang berbeda
+4. Klik tombol Save
+5. Pastikan pesan validasi muncul","User tidak tersimpan dan muncul validasi ""Passwords do not match"" di field Confirm Password","User tidak bisa menambahkan data baru karena muncul validasi ""Passwords do not match"" pada field Confirm Password",Passed,22/10/2026
+TC-ADMIN-006,11,Admin - User Management,Negative,Memastikan user tidak bisa menambah system user dengan username yang sudah terdaftar,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu Admin",Username : Admin,"1. Klik tombol Add
+2. Isi semua field wajib
+3. Isi username yang sudah ada, yaitu ""Admin""
+4. Pastikan pesan validasi muncul","User tidak tersimpan dan muncul validasi ""Already exists"" di field Username","User tidak bisa menambahkan data baru karena muncul validasi ""Already exists"" di field Username",Passed,22/10/2026
+TC-PIM-001,12,PIM - Add Employee,Positive,Memastikan user bisa menambah karyawan baru dengan data yang valid,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu PIM","First Name : Ayu
+Last Name : QA","1. Klik tombol Add
+2. Isi First Name
+3. Isi Last Name
+4. Klik tombol Save
+5. Pastikan data karyawan tersimpan","Muncul pesan sukses ""Successfully Saved"" dan user diarahkan ke halaman Personal Details karyawan","Berhasil menambahkan data karyawan baru dengan muncul pesan sukses ""Successfully Saved"" dan user diarahkan ke halaman Personal Details karyawan",Passed,22/10/2026
+TC-PIM-002,13,PIM - Add Employee,Negative,Memastikan user tidak bisa menambah karyawan jika nama dikosongkan,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu PIM","First Name : -
+Last Name : -","1. Klik tombol Add
+2. Kosongkan First Name dan Last Name
+3. Klik tombol Save
+4. Pastikan pesan validasi muncul","Data karyawan tidak tersimpan dan muncul validasi ""Required"" di field First Name dan Last Name","User tidak bisa menambahkan data karyawan dengan muncul validasi ""Required"" di field First Name dan Last Name",Passed,22/10/2026
+TC-PIM-003,14,PIM - Employee List,Positive,Memastikan user bisa mencari karyawan berdasarkan nama,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu PIM
+3. Karyawan Ayu QA sudah ada",Employee Name : Ayu QA,"1. Ketik nama karyawan di field Employee Name
+2. Pilih nama dari saran yang muncul
+3. Klik tombol Search
+4. Pastikan hasil pencarian muncul","Karyawan ""Ayu QA"" tampil di daftar hasil pencarian","Karyawan ""Ayu QA"" berhasil tampil di daftar hasil pencarian",Passed,22/10/2026
+TC-PIM-004,15,PIM - Employee List,Negative,Memastikan sistem menampilkan pesan jika Employee Id yang dicari tidak terdaftar,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu PIM",Employee Id : Ayu QA test,"1. Isi Employee Id yang tidak terdaftar
+2. Klik tombol Search
+3. Pastikan pesan informasi muncul","Muncul pesan ""No Records Found"" dan daftar hasil pencarian kosong","Muncul pesan ""No Records Found"" dan daftar hasil pencarian kosong",Passed,22/10/2026
+TC-PIM-005,16,PIM - Employee Details,Positive,Memastikan user bisa mengubah data pribadi karyawan,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu PIM
+3. Karyawan Ayu QA sudah ada",Middle Name : test,"1. Cari karyawan ""Ayu QA""
+2. Klik baris data karyawan tersebut
+3. Isi Middle Name di halaman Personal Details
+4. Klik tombol Save
+5. Pastikan data berhasil diperbarui","Muncul pesan sukses ""Successfully Updated"" dan Middle Name tersimpan","Berhasil mengubah data baru nya lalu muncul pesan sukses ""Successfully Updated"" dan Middle Name tersimpan",Passed,22/10/2026
+TC-PIM-006,17,PIM - Employee List,Positive,Memastikan user bisa menghapus data karyawan,"1. Login sebagai Admin (Admin / admin123)
+2. Klik menu PIM
+3. Karyawan Ayu Test QA sudah ada",Employee Name : Ayu Test QA,"1. Cari karyawan ""Ayu Test QA""
+2. Klik ikon hapus (tempat sampah)
+3. Klik ""Yes, Delete"" di popup konfirmasi
+4. Pastikan data karyawan terhapus","Muncul pesan sukses ""Successfully Deleted"" dan karyawan tidak tampil lagi di daftar","Muncul pesan sukses ""Successfully Deleted"" dan karyawan ""Ayu Test QA"" tidak tampil lagi di daftar",Passed,22/10/2026
